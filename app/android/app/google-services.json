@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "142638351042",
+    "project_id": "egopedia-36a57",
+    "storage_bucket": "egopedia-36a57.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:142638351042:android:e3673af02f6c5cdcadb15b",
+        "android_client_info": {
+          "package_name": "com.egoiq.egopedia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "142638351042-13qgvo1d9e55rkh925npcs7rljaqrr5n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.egoiq.egopedia",
+            "certificate_hash": "d77b72bcfcad0e3d9e0c46669991e87dc3c104f5"
+          }
+        },
+        {
+          "client_id": "142638351042-me7jhito0n1aa8maotnbsiel27nver8v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpok0LNvcbdPGsnqqCF6LLEU7SzlT3h18"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "142638351042-me7jhito0n1aa8maotnbsiel27nver8v.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "142638351042-1fj4a1o0k0ice2hql8gu0fl8849fdekl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.egoiq.egopedia"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

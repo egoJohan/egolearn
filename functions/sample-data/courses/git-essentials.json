@@ -1,0 +1,16 @@
+{
+  "id": "git-essentials-001",
+  "creatorId": "demo-user-001",
+  "title": "Git Essentials for Beginners",
+  "topic": "Master version control with Git - commits, branches, and collaboration",
+  "level": 1,
+  "sessionDurationMinutes": 10,
+  "contentPath": "courses/git-essentials-001/content.md",
+  "backgroundImage": null,
+  "isPublic": true,
+  "status": "ready",
+  "totalSessions": 3,
+  "examQuestionCount": 4,
+  "averageRating": 4.8,
+  "reviewCount": 24
+}

@@ -1,0 +1,16 @@
+{
+  "id": "rest-apis-001",
+  "creatorId": "demo-user-001",
+  "title": "Understanding REST APIs",
+  "topic": "Learn how REST APIs work, HTTP methods, status codes, and best practices",
+  "level": 2,
+  "sessionDurationMinutes": 12,
+  "contentPath": "courses/rest-apis-001/content.md",
+  "backgroundImage": null,
+  "isPublic": true,
+  "status": "ready",
+  "totalSessions": 3,
+  "examQuestionCount": 5,
+  "averageRating": 4.3,
+  "reviewCount": 8
+}

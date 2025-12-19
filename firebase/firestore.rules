@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidCourseStatus() {
+      return request.resource.data.status in ['generating', 'validating', 'ready', 'failed', 'deleted'];
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+
+      // User's progress subcollection
+      match /progress/{courseId} {
+        allow read: if isOwner(userId);
+        allow write: if isOwner(userId);
+      }
+    }
+
+    // Courses collection
+    match /courses/{courseId} {
+      // Anyone authenticated can read public ready courses
+      // Owner can read their own courses regardless of status
+      allow read: if isAuthenticated() && (
+        (resource.data.isPublic == true && resource.data.status == 'ready') ||
+        resource.data.creatorId == request.auth.uid
+      );
+
+      // Only authenticated users can create courses
+      allow create: if isAuthenticated() &&
+        request.resource.data.creatorId == request.auth.uid;
+
+      // Only owner can update their courses
+      allow update: if isAuthenticated() &&
+        resource.data.creatorId == request.auth.uid &&
+        request.resource.data.creatorId == request.auth.uid;
+
+      // Soft delete only (set status to 'deleted')
+      allow delete: if false;
+
+      // Progress subcollection (per user)
+      match /progress/{userId} {
+        allow read: if isAuthenticated() && request.auth.uid == userId;
+        allow write: if isAuthenticated() && request.auth.uid == userId;
+      }
+
+      // Reviews subcollection
+      match /reviews/{reviewId} {
+        // Anyone can read reviews of readable courses
+        allow read: if isAuthenticated();
+
+        // Authenticated users can create reviews
+        allow create: if isAuthenticated() &&
+          request.resource.data.userId == request.auth.uid;
+
+        // Only review owner can update/delete
+        allow update: if isAuthenticated() &&
+          resource.data.userId == request.auth.uid &&
+          request.resource.data.userId == request.auth.uid;
+
+        allow delete: if isAuthenticated() &&
+          resource.data.userId == request.auth.uid;
+      }
+    }
+  }
+}

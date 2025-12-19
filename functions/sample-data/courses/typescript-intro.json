@@ -1,0 +1,16 @@
+{
+  "id": "typescript-intro-001",
+  "creatorId": "demo-user-001",
+  "title": "Introduction to TypeScript",
+  "topic": "Learn TypeScript fundamentals including types, interfaces, and generics",
+  "level": 1,
+  "sessionDurationMinutes": 15,
+  "contentPath": "courses/typescript-intro-001/content.md",
+  "backgroundImage": null,
+  "isPublic": true,
+  "status": "ready",
+  "totalSessions": 4,
+  "examQuestionCount": 5,
+  "averageRating": 4.5,
+  "reviewCount": 12
+}
